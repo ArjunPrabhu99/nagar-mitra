@@ -1,70 +1,50 @@
-name: Build Windows (.exe) & Android (.apk)
+name: Build Android APK Only
 
 on:
   workflow_dispatch:
-    inputs:
-      hosted_url:
-        description: 'Optional live hosted URL (recommended so /api/* geocoding & AI routes work in packaged apps)'
-        required: false
-        default: ''
-  push:
-    tags:
-      - 'v*'
 
 jobs:
-  build-windows-exe:
-    name: Windows Desktop (.exe)
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm ci || npm install
-      - name: Build Vite web bundle
-        run: npm run build
-        env:
-          VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}
-      - name: Install Electron packager
-        run: npm install --no-save electron electron-builder
-      - name: Package Windows .exe (NSIS + Portable)
-        run: npx electron-builder --win --config electron-builder.yml
-        env:
-          NAGAR_MITRA_URL: ${{ github.event.inputs.hosted_url }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nagar-mitra-windows-exe
-          path: release/desktop/*.exe
-
   build-android-apk:
-    name: Android Mobile (.apk)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-      - uses: android-actions/setup-android@v3
-      - run: npm ci || npm install
-      - name: Build Vite web bundle
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web app
         run: npm run build
         env:
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}
-      - name: Initialize & sync Capacitor Android project
+
+      - name: Ensure Capacitor Android platform exists and sync
         run: |
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
-          npx cap add android || true
+          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
-        env:
-          CAPACITOR_SERVER_URL: ${{ github.event.inputs.hosted_url }}
-      - name: Build Android debug APK
-        working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
-          name: nagar-mitra-android-apk
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nagar-mitra-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
