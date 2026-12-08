@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Citizen, Ward Officer, or Municipal Administrator profile in Nagar Mitra.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["citizen", "officer", "admin"] },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ward": { "type": "string", "maxLength": 80 },
+        "pinCode": { "type": "string", "maxLength": 10 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "notifyEmail": { "type": "boolean" },
+        "notifyPush": { "type": "boolean" },
+        "notifySms": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "role", "city", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Civic infrastructure complaint submitted by a citizen in Belagavi.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trackingCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Roads & Potholes",
+            "Garbage & Waste Management",
+            "Water Supply & Leakage",
+            "Drainage & Sewage",
+            "Streetlights & Electricity",
+            "Traffic & Road Signals",
+            "Public Toilets",
+            "Parks & Public Spaces",
+            "Pollution",
+            "Stray Animals",
+            "Damaged Public Property",
+            "Construction Issues",
+            "Other"
+          ]
+        },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "imageUrls": { "type": "array", "maxItems": 4 },
+        "resolutionImageUrls": { "type": "array", "maxItems": 4 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "address": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "ward": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "pinCode": { "type": "string", "maxLength": 10 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Submitted",
+            "Under Review",
+            "Assigned to Department",
+            "Work in Progress",
+            "Resolved",
+            "Closed"
+          ]
+        },
+        "assignedDepartment": { "type": "string", "maxLength": 100 },
+        "officialRemarks": { "type": "string", "maxLength": 1000 },
+        "supportCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reportId",
+        "trackingCode",
+        "userId",
+        "reporterName",
+        "title",
+        "description",
+        "category",
+        "priority",
+        "latitude",
+        "longitude",
+        "address",
+        "locality",
+        "ward",
+        "status",
+        "supportCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReportUpdate": {
+      "title": "ReportUpdate",
+      "description": "Timeline status update entry for a civic complaint.",
+      "type": "object",
+      "properties": {
+        "updateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Submitted",
+            "Under Review",
+            "Assigned to Department",
+            "Work in Progress",
+            "Resolved",
+            "Closed"
+          ]
+        },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedByName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updateId", "reportId", "status", "comment", "updatedBy", "updatedByName", "timestamp"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification sent to a citizen when complaint status changes.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportId": { "type": "string", "maxLength": 128 },
+        "trackingCode": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "userId", "title", "message", "isRead", "createdAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Municipal corporation department responsible for resolving complaints.",
+      "type": "object",
+      "properties": {
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "headOfficer": { "type": "string", "maxLength": 100 },
+        "slaHours": { "type": "integer" }
+      },
+      "required": ["departmentId", "departmentName", "description"]
+    },
+    "CommunitySupport": {
+      "title": "CommunitySupport",
+      "description": "Citizen confirmation/upvote linking a user to an existing report.",
+      "type": "object",
+      "properties": {
+        "supportId": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supportId", "reportId", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profiles and notification preferences, readable only by owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "type": "object" },
+      "description": "Authorized municipal administrator role records."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Civic infrastructure problem reports across Belagavi."
+    },
+    "/reportUpdates/{updateId}": {
+      "schema": { "$ref": "#/entities/ReportUpdate" },
+      "description": "Audit timeline updates for each civic complaint."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped in-app notifications."
+    },
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Belagavi municipal departments and SLA settings."
+    },
+    "/communitySupport/{supportId}": {
+      "schema": { "$ref": "#/entities/CommunitySupport" },
+      "description": "Unique citizen confirmations per report (document ID: {reportId}_{userId})."
+    }
+  }
+}

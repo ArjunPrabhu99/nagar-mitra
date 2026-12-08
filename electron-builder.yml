@@ -1,0 +1,28 @@
+appId: in.belagavi.nagarmitra
+productName: Nagar Mitra
+copyright: Copyright © 2026 Belagavi City Corporation — Nagar Mitra
+directories:
+  output: release/desktop
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+extraMetadata:
+  main: electron/main.cjs
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: electron/icon.ico
+  artifactName: Nagar-Mitra-${version}-${target}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Nagar Mitra

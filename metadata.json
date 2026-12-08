@@ -1,0 +1,6 @@
+{
+  "name": "Nagar Mitra — Smart City Issue Reporting Platform",
+  "description": "Civic engagement and municipal infrastructure issue reporting platform for Belagavi, Karnataka. Report civic problems with GPS geo-tagging, track resolution progress, explore live city maps, and coordinate municipal departments.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
