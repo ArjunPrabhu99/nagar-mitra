@@ -1,1 +1,98 @@
-
+{
+  "project_info": {
+    "project_number": "342970372327",
+    "firebase_url": "https://nagar-mitra-1cdf4-default-rtdb.firebaseio.com",
+    "project_id": "nagar-mitra-1cdf4",
+    "storage_bucket": "nagar-mitra-1cdf4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:342970372327:android:6ba977d5cee02e019d5242",
+        "android_client_info": {
+          "package_name": "com.apdev.nagarmitra"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "342970372327-f2k8ust57g7d8s8s2k8hjleaor465ob3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-i7d4F2rJFQ1-vCwit_2Ubfa5ekHkRpM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "342970372327-f2k8ust57g7d8s8s2k8hjleaor465ob3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:342970372327:android:38e6a1ad378f41eb9d5242",
+        "android_client_info": {
+          "package_name": "com.creator18studio.nagarmitr"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "342970372327-f2k8ust57g7d8s8s2k8hjleaor465ob3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-i7d4F2rJFQ1-vCwit_2Ubfa5ekHkRpM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "342970372327-f2k8ust57g7d8s8s2k8hjleaor465ob3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:342970372327:android:82a2e12c9a513f0b9d5242",
+        "android_client_info": {
+          "package_name": "in.belagavi.nagarmitra"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "342970372327-f2k8ust57g7d8s8s2k8hjleaor465ob3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-i7d4F2rJFQ1-vCwit_2Ubfa5ekHkRpM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "342970372327-f2k8ust57g7d8s8s2k8hjleaor465ob3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
